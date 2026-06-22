@@ -1,0 +1,45 @@
+<div class="mt-12">
+  <h2 class="font-display text-xl font-bold mb-4">Avis</h2>
+
+  <% if user_signed_in? %>
+    <% my_review = reviews.find { |r| r.user_id == current_user.id } %>
+    <%= form_with model: my_review || Review.new, url: my_review ? review_path(my_review) : reviews_path,
+          method: my_review ? :patch : :post, class: "bg-surface rounded-2xl p-5 border border-white/[.06] mb-6 space-y-3" do |f| %>
+      <%= f.hidden_field :anime_id, value: anime.id %>
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-text-secondary">Note :</span>
+        <%= f.select :score, (1..10).to_a, { selected: my_review&.score }, class: "bg-surface-3 border border-white/[.08] rounded-lg px-3 py-1.5 text-sm" %>
+        <span class="text-text-faint text-xs">/ 10</span>
+      </div>
+      <%= f.text_area :body, value: my_review&.body, placeholder: "Ton avis sur cet animé…", rows: 3,
+            class: "w-full bg-surface-3 border border-white/[.08] rounded-lg px-4 py-3 text-sm placeholder:text-text-faint focus:outline-none" %>
+      <%= text_field_tag "review[tags_input]", my_review&.tags&.join(", "), placeholder: "Tags séparés par des virgules (banger, culte…)",
+            class: "w-full bg-surface-3 border border-white/[.08] rounded-lg px-4 py-2.5 text-sm placeholder:text-text-faint focus:outline-none" %>
+      <%= f.submit my_review ? "Mettre à jour mon avis" : "Publier mon avis",
+            class: "px-5 py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer", style: "background: var(--color-accent);" %>
+    <% end %>
+  <% end %>
+
+  <% if reviews.any? %>
+    <div class="space-y-4">
+      <% reviews.each do |review| %>
+        <div class="bg-surface rounded-2xl p-5 border border-white/[.06]">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm"><%= review.user.username %></span>
+            <span class="text-sm font-semibold" style="color: var(--color-score);">★ <%= review.score %>/10</span>
+          </div>
+          <% if review.tags.present? %>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <% review.tags.each do |tag| %>
+                <span class="px-2 py-0.5 rounded-full text-[11px] bg-white/5 text-text-secondary"><%= tag %></span>
+              <% end %>
+            </div>
+          <% end %>
+          <p class="text-text-secondary text-sm mt-2"><%= review.body %></p>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-text-muted text-sm">Aucun avis pour le moment.</p>
+  <% end %>
+</div>

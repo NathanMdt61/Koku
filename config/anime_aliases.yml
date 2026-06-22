@@ -1,0 +1,43 @@
+# Dictionnaire d'alias / abréviations / titres français vers le titre
+# (romaji ou anglais) à utiliser pour interroger la recherche Jikan.
+#
+# Jikan/MyAnimeList ne connaît que les titres japonais, anglais et leurs
+# synonymes officiels : il ne sait pas qu'un utilisateur tape "snk" pour
+# "Shingeki no Kyojin" ou "l'attaque des titans" pour son titre anglais.
+# Cette liste comble ce trou pour les animés les plus demandés ; on peut
+# l'enrichir au fil de l'eau sans toucher au code.
+#
+# Clé : ce que tape l'utilisateur (en minuscules) — Valeur : titre à chercher sur Jikan.
+
+snk: "Shingeki no Kyojin"
+aot: "Shingeki no Kyojin"
+"l'attaque des titans": "Shingeki no Kyojin"
+attaque des titans: "Shingeki no Kyojin"
+
+mha: "Boku no Hero Academia"
+bnha: "Boku no Hero Academia"
+my hero academia: "Boku no Hero Academia"
+
+jjk: "Jujutsu Kaisen"
+
+op: "One Piece"
+
+ds: "Kimetsu no Yaiba"
+demon slayer: "Kimetsu no Yaiba"
+
+fma: "Fullmetal Alchemist"
+fmab: "Fullmetal Alchemist: Brotherhood"
+
+snafu: "Yahari Ore no Seishun Love Comedy wa Machigatteiru"
+
+csm: "Chainsaw Man"
+
+swordart: "Sword Art Online"
+sao: "Sword Art Online"
+
+evangelion: "Neon Genesis Evangelion"
+eva: "Neon Genesis Evangelion"
+
+hxh: "Hunter x Hunter"
+
+code geass: "Code Geass: Lelouch of the Rebellion"

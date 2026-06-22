@@ -1,0 +1,7 @@
+<%
+  badge = anime_status_badge(anime)
+%>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur text-[11px] font-semibold text-text">
+  <span class="w-1.5 h-1.5 rounded-full" style="background: <%= badge[:color] %>;"></span>
+  <%= badge[:label] %>
+</span>

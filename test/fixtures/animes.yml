@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  anilist_id: 1
+  title: MyString
+  title_japanese: MyString
+  synopsis: MyText
+  cover_url: MyString
+  status: 1
+  total_episodes: 1
+  next_episode_at: 2026-06-22 09:07:41
+  studio: MyString
+  season_year: 1
+  avg_score: 9.99
+
+two:
+  anilist_id: 1
+  title: MyString
+  title_japanese: MyString
+  synopsis: MyText
+  cover_url: MyString
+  status: 1
+  total_episodes: 1
+  next_episode_at: 2026-06-22 09:07:41
+  studio: MyString
+  season_year: 1
+  avg_score: 9.99

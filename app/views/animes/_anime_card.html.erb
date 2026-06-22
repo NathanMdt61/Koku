@@ -1,0 +1,21 @@
+<%= link_to anime_path(anime), class: "anime-card group block transition-all duration-300 ease-out hover:shadow-[0_20px_45px_-18px_rgba(83,74,183,0.55)]" do %>
+  <div class="relative aspect-[2/3] rounded-[13px] overflow-hidden bg-surface-2 ring-1 ring-white/[.06]">
+    <% if anime.cover_url.present? %>
+      <%= image_tag anime.cover_url, class: "w-full h-full object-cover", loading: "lazy", alt: anime.title %>
+    <% end %>
+    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent"></div>
+
+    <div class="absolute top-2 left-2"><%= render "shared/status_badge", anime: anime %></div>
+
+    <% if anime.avg_score.present? %>
+      <div class="absolute top-2 right-2 px-2 py-1 rounded-full bg-black/60 backdrop-blur text-[11px] font-semibold flex items-center gap-1" style="color: var(--color-score);">
+        ★ <%= score_fr(anime.avg_score) %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-3">
+    <p class="font-display font-bold text-sm truncate group-hover:text-accent-light transition-colors"><%= anime.title %></p>
+    <p class="text-xs text-text-muted truncate"><%= anime.genres.first(2).map(&:name).join(" · ") %></p>
+  </div>
+<% end %>

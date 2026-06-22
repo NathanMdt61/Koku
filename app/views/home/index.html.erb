@@ -1,0 +1,83 @@
+<% content_for :title, "Koku — Ta watch list animée" %>
+
+<% if user_signed_in? %>
+  <%# ---------- Dashboard utilisateur connecté ---------- %>
+  <div class="max-w-[1320px] mx-auto px-6 md:px-12 pt-12">
+    <h1 class="font-display text-3xl font-extrabold">Salut <%= current_user.username %> 👋</h1>
+    <p class="text-text-secondary mt-1">Voici ce qui t'attend cette semaine.</p>
+  </div>
+
+  <section class="max-w-[1320px] mx-auto px-6 md:px-12 mt-8">
+    <h2 class="font-display text-xl font-bold mb-4">Cette semaine</h2>
+    <% if @this_week.present? %>
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-5">
+        <%= render partial: "animes/anime_card", collection: @this_week, as: :anime %>
+      </div>
+    <% else %>
+      <p class="text-text-muted text-sm">Aucun épisode prévu cette semaine pour les animés que tu suis.</p>
+    <% end %>
+  </section>
+<% else %>
+  <%# ---------- Hero (landing) ---------- %>
+  <% hero = @trending_animes.first %>
+  <% if hero %>
+    <section class="relative h-[592px] overflow-hidden">
+      <% if hero.cover_url.present? %>
+        <%= image_tag hero.cover_url, class: "absolute inset-0 w-full h-full object-cover scale-110 blur-sm opacity-60" %>
+      <% end %>
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(12,12,14,.95) 10%, rgba(12,12,14,.55) 60%, rgba(12,12,14,.3) 100%), linear-gradient(0deg, rgba(12,12,14,1) 0%, transparent 35%);"></div>
+
+      <div class="relative h-full max-w-[1320px] mx-auto px-6 md:px-12 flex flex-col justify-end pb-16 gap-4">
+        <span class="inline-block w-fit px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(83,74,183,.25); color: var(--color-accent-lighter);">TENDANCE N°1 CETTE SEMAINE</span>
+        <h1 class="font-display font-extrabold text-4xl md:text-[66px] leading-[1.05] max-w-2xl"><%= hero.title %></h1>
+        <div class="flex items-center gap-3 text-sm text-text-secondary">
+          <% if hero.avg_score.present? %><span style="color: var(--color-score);">★ <%= score_fr(hero.avg_score) %></span><% end %>
+          <% if hero.season_year.present? %><span><%= hero.season_year %></span><% end %>
+          <span><%= hero.genres.first(3).map(&:name).join(", ") %></span>
+          <% if hero.total_episodes.present? %><span><%= hero.total_episodes %> épisodes</span><% end %>
+        </div>
+        <p class="text-text-secondary max-w-xl line-clamp-3"><%= hero.synopsis %></p>
+        <div class="flex gap-3 mt-2">
+          <%= link_to "Créer un compte", new_user_registration_path, class: "px-5 py-3 rounded-full text-sm font-semibold text-white shadow-[0_10px_30px_-8px_rgba(83,74,183,.7)]", style: "background: var(--color-accent);" %>
+          <%= link_to "+ Ajouter à ma liste", anime_path(hero), class: "px-5 py-3 rounded-full text-sm font-semibold text-text bg-white/10 hover:bg-white/15 transition" %>
+        </div>
+      </div>
+    </section>
+  <% end %>
+<% end %>
+
+<%# ---------- Tendances ---------- %>
+<section class="max-w-[1320px] mx-auto px-6 md:px-12 mt-16">
+  <div class="flex items-center justify-between mb-5">
+    <h2 class="font-display text-xl font-bold">Tendances cette semaine</h2>
+    <%= link_to "Tout voir →", animes_path, class: "text-sm text-text-secondary hover:text-text transition" %>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-6 gap-5">
+    <%= render partial: "animes/anime_card", collection: @trending_animes, as: :anime %>
+  </div>
+</section>
+
+<%# ---------- Nouveautés ---------- %>
+<section class="max-w-[1320px] mx-auto px-6 md:px-12 mt-16">
+  <div class="flex items-center justify-between mb-5">
+    <h2 class="font-display text-xl font-bold">Nouveautés de la saison</h2>
+    <%= link_to "Tout voir →", animes_path, class: "text-sm text-text-secondary hover:text-text transition" %>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-6 gap-5">
+    <%= render partial: "animes/anime_card", collection: @new_animes, as: :anime %>
+  </div>
+</section>
+
+<% unless user_signed_in? %>
+  <%# ---------- Bande CTA ---------- %>
+  <section class="max-w-[1320px] mx-auto px-6 md:px-12 mt-20">
+    <div class="relative overflow-hidden rounded-3xl px-10 py-14 text-center" style="background: linear-gradient(120deg, #3a338a, #534ab7, #7c72ec);">
+      <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/10 blur-3xl"></div>
+      <h2 class="font-display font-extrabold text-3xl md:text-4xl relative">Suis chaque épisode. Sans rien manquer.</h2>
+      <p class="text-white/80 mt-3 relative">Catalogue complet, alertes de sortie, et ta progression toujours à jour.</p>
+      <%= link_to "Créer un compte gratuit", new_user_registration_path, class: "inline-block mt-6 px-6 py-3 rounded-full text-sm font-semibold bg-white relative", style: "color: var(--color-accent);" %>
+    </div>
+  </section>
+<% end %>
+
+<div class="pb-16"></div>

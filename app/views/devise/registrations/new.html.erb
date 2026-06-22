@@ -1,0 +1,44 @@
+<% content_for :title, "Créer un compte — Koku" %>
+
+<div class="min-h-[70vh] flex items-center justify-center px-6 py-16">
+  <div class="w-full max-w-md bg-surface rounded-2xl border border-white/[.06] p-8">
+    <div class="flex items-center gap-2.5 mb-6">
+      <span class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-extrabold text-white" style="background: linear-gradient(135deg, #7c72ec, #534ab7);">K</span>
+      <span class="font-display font-extrabold text-lg">Koku</span>
+    </div>
+    <h1 class="font-display text-2xl font-extrabold mb-6">Créer un compte</h1>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="space-y-4">
+        <div>
+          <%= f.label :username, "Pseudo", class: "block text-sm text-text-secondary mb-1.5" %>
+          <%= f.text_field :username, autofocus: true, class: "w-full bg-surface-3 border border-white/[.08] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-accent-light" %>
+        </div>
+
+        <div>
+          <%= f.label :email, "Email", class: "block text-sm text-text-secondary mb-1.5" %>
+          <%= f.email_field :email, autocomplete: "email", class: "w-full bg-surface-3 border border-white/[.08] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-accent-light" %>
+        </div>
+
+        <div>
+          <%= f.label :password, "Mot de passe", class: "block text-sm text-text-secondary mb-1.5" %>
+          <% if @minimum_password_length %>
+            <p class="text-text-faint text-xs mb-1.5"><%= @minimum_password_length %> caractères minimum</p>
+          <% end %>
+          <%= f.password_field :password, autocomplete: "new-password", class: "w-full bg-surface-3 border border-white/[.08] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-accent-light" %>
+        </div>
+
+        <div>
+          <%= f.label :password_confirmation, "Confirmation du mot de passe", class: "block text-sm text-text-secondary mb-1.5" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full bg-surface-3 border border-white/[.08] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-accent-light" %>
+        </div>
+
+        <%= f.submit "Créer mon compte", class: "w-full py-3 rounded-full text-sm font-semibold text-white cursor-pointer", style: "background: var(--color-accent);" %>
+      </div>
+    <% end %>
+
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", sans-serif;
+  --font-display: "Sora", sans-serif;
+
+  --color-bg: #0c0c0e;
+  --color-surface: #141417;
+  --color-surface-2: #161619;
+  --color-surface-3: #18181c;
+
+  --color-text: #f4f4f6;
+  --color-text-secondary: #a6a6b0;
+  --color-text-muted: #82828c;
+  --color-text-faint: #6b6b73;
+
+  --color-accent: #534ab7;
+  --color-accent-light: #7c72ec;
+  --color-accent-lighter: #b9b2f5;
+  --color-accent-soft: #9a93ee;
+
+  --color-status-watching: #6c5ce7;
+  --color-status-finished: #36c28b;
+  --color-status-upcoming: #f0883e;
+
+  --color-score: #ffd25a;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.anime-card:hover {
+  transform: translateY(-7px);
+}

@@ -1,0 +1,25 @@
+<% content_for :title, "Notifications — Koku" %>
+
+<div class="max-w-[1100px] mx-auto px-6 md:px-12 pt-12 pb-20">
+  <h1 class="font-display text-3xl font-extrabold">Notifications</h1>
+
+  <div class="mt-8 space-y-2">
+    <% if @notifications.any? %>
+      <% @notifications.each do |notification| %>
+        <div class="flex items-center gap-4 p-4 rounded-xl border <%= notification.read? ? 'border-white/[.06] bg-surface' : 'border-accent/30 bg-accent/5' %>">
+          <div class="w-2 h-2 rounded-full shrink-0 <%= notification.read? ? 'bg-transparent' : 'bg-status-upcoming' %>"></div>
+          <div class="flex-1 min-w-0">
+            <%= link_to notification.message, anime_path(notification.anime), class: "text-sm hover:text-accent-light transition-colors" %>
+            <p class="text-text-faint text-xs mt-0.5"><%= l(notification.created_at, format: "%d %B %Y") %></p>
+          </div>
+          <% unless notification.read? %>
+            <%= button_to "Marquer comme lu", mark_as_read_notification_path(notification), method: :patch,
+                  class: "shrink-0 text-xs text-text-secondary hover:text-text transition" %>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-text-muted text-sm py-16 text-center">Aucune notification pour le moment.</p>
+    <% end %>
+  </div>
+</div>
